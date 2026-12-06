@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff7f5">
+<title>A Little Surprise for Maira ✨</title>
+<style>
+:root{--pink:#d96b91;--deep:#9e3d68;--cream:#fff8f1;--ink:#49313b;--gold:#d7ad69}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 15% 10%,#ffe8ef,transparent 34%),radial-gradient(circle at 90% 35%,#fff0d9,transparent 30%),var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.screen{min-height:100svh;display:grid;place-items:center;padding:28px 18px;position:relative}
+.hero{text-align:center;max-width:760px;width:100%;position:relative;z-index:1}
+.eyebrow{font:600 11px/1.4 system-ui;letter-spacing:.28em;text-transform:uppercase;color:var(--deep)}
+h1{font-size:clamp(43px,10vw,82px);font-weight:400;line-height:.98;margin:14px 0;color:#67384d}
+h1 em{color:var(--pink);font-weight:400}
+.sub{font-size:clamp(15px,3.8vw,19px);line-height:1.7;color:#806675;max-width:510px;margin:16px auto 26px}
+.envelope-wrap{height:310px;display:grid;place-items:center;perspective:1000px;margin:14px auto 10px}
+.envelope{width:min(84vw,390px);height:230px;position:relative;filter:drop-shadow(0 22px 24px #a45b7626);transition:transform .7s}
+.env-back{position:absolute;inset:0;background:#e9b9c8;border-radius:12px}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#f5d9df,#eab8c9);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:12px}
+.flap{position:absolute;inset:0;background:linear-gradient(135deg,#f9e5e5,#dfa3b8);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .9s;z-index:3}
+.seal{position:absolute;z-index:4;left:50%;top:54%;transform:translate(-50%,-50%);width:55px;height:55px;border-radius:50%;background:linear-gradient(145deg,#bd547d,#e58eaa);display:grid;place-items:center;color:white;font-size:25px;box-shadow:0 5px 14px #98466655}
+.letter-peek{position:absolute;z-index:2;left:8%;right:8%;bottom:18px;height:190px;background:#fffdf9;border-radius:8px;padding:22px 12px;color:#a24d72;transition:transform .9s}
+.letter-peek small{display:block;font:11px system-ui;letter-spacing:.18em;text-transform:uppercase}
+.letter-peek strong{display:block;font-size:clamp(26px,7vw,38px);font-weight:400;margin:14px 0}
+.opened .flap{transform:rotateX(180deg);z-index:0}
+.opened .letter-peek{transform:translateY(-125px)}
+.opened .envelope{transform:translateY(28px) scale(.94)}
+.primary{border:0;border-radius:999px;padding:15px 27px;background:linear-gradient(120deg,#bd527b,#e18ba8);color:#fff;box-shadow:0 10px 22px #c36a8c44;font:600 13px system-ui;letter-spacing:.08em;transition:.2s}
+.primary:hover{transform:translateY(-2px);box-shadow:0 14px 26px #c36a8c55}
+.hint{font:11px system-ui;color:#a98a98;margin-top:12px}
+.hidden{display:none!important}
+.section{padding:85px 18px;max-width:1000px;margin:auto;text-align:center}
+.section h2{font-size:clamp(32px,7vw,52px);font-weight:400;margin:10px 0 14px;color:#713c55}
+.section p{line-height:1.8;color:#826b78}
+.sparkle{position:absolute;color:#d99bb1;animation:twinkle 3s infinite ease-in-out;pointer-events:none}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
+.balloons{font-size:42px;letter-spacing:12px;margin:20px 0;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:30px auto;max-width:800px}
+.photo{aspect-ratio:3/4;border:1px solid #f0d8df;background:linear-gradient(145deg,#fff,#fbe6ec);border-radius:18px;overflow:hidden;position:relative;box-shadow:0 10px 25px #9d61741a}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:12px;color:#ad7990;font:12px system-ui}
+.photo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.photo:has(img[src]) .placeholder{display:none}
+.upload-note{font:12px system-ui;color:#9d8290}
+.letter-card{max-width:720px;margin:30px auto 0;padding:clamp(25px,6vw,52px);background:#fffdf9;border:1px solid #f0dce0;border-radius:22px;box-shadow:0 18px 50px #a96d7b18;text-align:left;position:relative}
+.letter-card:before{content:"✿";position:absolute;right:24px;top:12px;font-size:35px;color:#e5b0c0}
+.letter-card p{font-size:17px;line-height:1.95;color:#715766}
+.signature{font-style:italic;color:#b25379!important;text-align:right}
+.cake{font-size:76px;margin:22px 0 6px;filter:drop-shadow(0 8px 10px #a96d7b22)}
+.footer{padding:35px 18px;text-align:center;font:11px system-ui;letter-spacing:.12em;color:#b08c9b}
+#celebration{background:linear-gradient(180deg,#fff8f4,#fcebf0)}
+.confetti{position:fixed;top:-20px;width:8px;height:13px;z-index:20;pointer-events:none;animation:fall 4.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+@media(max-width:600px){.photo-grid{grid-template-columns:repeat(2,1fr)}.photo:last-child{grid-column:span 2;max-width:58%;justify-self:center;width:100%}.envelope-wrap{height:270px}.envelope{height:205px}.letter-peek{height:170px}}
+</style>
+</head>
+<body>
+<span class="sparkle" style="top:8%;left:9%;font-size:25px">✧</span><span class="sparkle" style="top:17%;right:10%;font-size:30px;animation-delay:1s">✦</span>
+<main>
+<section class="screen" id="welcome">
+  <div class="hero">
+    <div class="eyebrow">A tiny little surprise, made with love</div>
+    <h1>For you,<br><em>Maira</em> ✨</h1>
+    <p class="sub">Some moments deserve more than just a message. So here's a little world made specially to celebrate you.</p>
+    <div class="envelope-wrap" id="envelopeWrap">
+      <div class="envelope" id="envelope">
+        <div class="env-back"></div>
+        <div class="letter-peek"><small>A little note for</small><strong>Maira ♡</strong><small>Open when you're ready...</small></div>
+        <div class="flap"></div><div class="env-front"></div><div class="seal">♡</div>
+      </div>
+    </div>
+    <button class="primary" id="openBtn">OPEN YOUR SURPRISE&nbsp; ♡</button>
+    <div class="hint">A little happiness is waiting inside</div>
+  </div>
+</section>
+
+<section class="section hidden" id="celebration">
+  <div class="eyebrow">Today is all about you</div>
+  <div class="balloons">🎈 ✨ 🎈</div>
+  <h2>Happy Birthday,<br><em style="color:#d96b91">Maira!</em></h2>
+  <p>May your day be as lovely, warm and wonderful as the happiness you bring to the people around you.</p>
+  <div class="cake">🎂</div>
+  <button class="primary" id="lightBtn">MAKE A WISH &nbsp; ✨</button>
+  <p class="upload-note" id="wishNote">Tap the button and let the magic begin.</p>
+</section>
+
+<section class="section hidden" id="memories">
+  <div class="eyebrow">Little moments, lovely memories</div>
+  <h2>A gallery of <em style="color:#d96b91">you</em> ♡</h2>
+  <p>Add Maira's favourite photos here. Tap any frame to choose a picture from your phone.</p>
+  <div class="photo-grid">
+    <label class="photo"><span class="placeholder">＋<br>Choose photo 1</span><img alt="Maira photo 1" id="img1" src="photos/photo1.jpg" onerror="this.removeAttribute('src')"><input type="file" accept="image/*" data-target="img1"></label>
+    <label class="photo"><span class="placeholder">＋<br>Choose photo 2</span><img alt="Maira photo 2" id="img2" src="photos/photo2.jpg" onerror="this.removeAttribute('src')"><input type="file" accept="image/*" data-target="img2"></label>
+    <label class="photo"><span class="placeholder">＋<br>Choose photo 3</span><img alt="Maira photo 3" id="img3" src="photos/photo3.jpg" onerror="this.removeAttribute('src')"><input type="file" accept="image/*" data-target="img3"></label>
+  </div>
+  <div class="upload-note">For the live website, replace photos/photo1.jpg, photo2.jpg and photo3.jpg as explained in the included guide.</div>
+</section>
+
+<section class="section hidden" id="letter">
+  <div class="eyebrow">A note from the heart</div>
+  <h2>Just for <em style="color:#d96b91">Maira</em></h2>
+  <div class="letter-card">
+    <p>Dear Maira,</p>
+    <p>Today is your day, and I hope it brings you a hundred little reasons to smile. May the coming year be filled with peace, good health, beautiful surprises and dreams turning into reality.</p>
+    <p>Keep being your wonderful self. Never forget how special your presence is and how much joy a kind heart can bring into this world.</p>
+    <p>May Allah bless you with happiness, protect you from every worry, make every good wish come true and fill your life with endless barakah. Ameen. 🤍</p>
+    <p>Wishing you the sweetest birthday and a beautiful year ahead!</p>
+    <p class="signature">With lots of duas & good wishes ♡</p>
+  </div>
+</section>
+</main>
+<div class="footer">MADE WITH ♡ JUST FOR MAIRA</div>
+<script>
+const openBtn=document.getElementById('openBtn');
+openBtn.addEventListener('click',()=>{
+  document.getElementById('envelopeWrap').classList.add('opened');
+  openBtn.disabled=true; openBtn.textContent='SURPRISE OPENED ♡';
+  setTimeout(()=>{
+    document.getElementById('celebration').classList.remove('hidden');
+    document.getElementById('memories').classList.remove('hidden');
+    document.getElementById('letter').classList.remove('hidden');
+    document.getElementById('celebration').scrollIntoView({behavior:'smooth'});
+    confetti();
+  },950);
+});
+document.getElementById('lightBtn').addEventListener('click',()=>{
+  document.getElementById('wishNote').textContent='May every beautiful wish find its way to you. ✨';
+  confetti(90);
+});
+function confetti(count=45){
+  const colors=['#d96b91','#e7bd76','#b9a2d3','#f3a8b9','#9bbda9'];
+  for(let i=0;i<count;i++){
+    const bit=document.createElement('i');bit.className='confetti';
+    bit.style.left=Math.random()*100+'vw';bit.style.background=colors[i%colors.length];
+    bit.style.animationDelay=Math.random()*1.7+'s';bit.style.animationDuration=(3+Math.random()*2)+'s';
+    bit.style.transform=`rotate(${Math.random()*180}deg)`;document.body.appendChild(bit);
+    setTimeout(()=>bit.remove(),6500);
+  }
+}
+document.querySelectorAll('input[type=file]').forEach(input=>{
+  input.addEventListener('change',e=>{
+    const file=e.target.files[0];if(!file)return;
+    const img=document.getElementById(input.dataset.target);
+    img.src=URL.createObjectURL(file);
+  });
+});
+</script>
+</body>
+</html>
